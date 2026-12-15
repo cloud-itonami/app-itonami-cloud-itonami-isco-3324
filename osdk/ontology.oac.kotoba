@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3324
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tradebrokerageisco3324.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3324")
+  (:iri-base "https://itonami.cloud/ns/trade-brokerage-isco-3324#")
+
+  (class :trade-brokerage-isco-3324/TradeBrokerageActor
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-brokerage-isco-3324/DomainGovernedArtifact])
+    (:primary-key :trade-brokerage-isco-3324/actorId)
+    (:required [:trade-brokerage-isco-3324/actorId :trade-brokerage-isco-3324/currentState :trade-brokerage-isco-3324/isActive :trade-brokerage-isco-3324/lastTransition :trade-brokerage-isco-3324/escalationCount :trade-brokerage-isco-3324/governorId])
+    (:invariant "Every DealRecord must carry a non-null principalProvenance that cannot be modified after commit.")
+    (:meaning "Hard invariant that enforces immutable provenance tracking for all deal records."))
+
+  (class :trade-brokerage-isco-3324/TradeAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-brokerage-isco-3324/DomainGovernedArtifact])
+    (:primary-key :trade-brokerage-isco-3324/advisorId)
+    (:required [:trade-brokerage-isco-3324/advisorId :trade-brokerage-isco-3324/recommendationScore :trade-brokerage-isco-3324/advisoryNotes :trade-brokerage-isco-3324/lastEvaluated])
+    (:invariant "An actor cannot transition to :commit state without passing through :govern and receiving governor approval.")
+    (:meaning "Hard invariant ensuring no actor can bypass governor evaluation."))
+
+  (class :trade-brokerage-isco-3324/TradeBrokerageGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-brokerage-isco-3324/DomainGovernedArtifact])
+    (:primary-key :trade-brokerage-isco-3324/governorId)
+    (:required [:trade-brokerage-isco-3324/governorId :trade-brokerage-isco-3324/hardInvariantCount :trade-brokerage-isco-3324/isEnforcing :trade-brokerage-isco-3324/lastPolicyUpdate])
+    (:invariant "A ShipmentDocument cannot be marked isVerified=true unless its managing actor is in :govern or :decide state.")
+    (:meaning "Invariant protecting shipment document integrity within the actor workflow."))
+
+  (class :trade-brokerage-isco-3324/ShipmentDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-brokerage-isco-3324/DomainGovernedArtifact])
+    (:primary-key :trade-brokerage-isco-3324/documentId)
+    (:required [:trade-brokerage-isco-3324/documentId :trade-brokerage-isco-3324/documentType :trade-brokerage-isco-3324/shipmentRef :trade-brokerage-isco-3324/isVerified :trade-brokerage-isco-3324/actorId])
+    (:invariant "An ApprovalRequest can only be created when the actor is in :request-approval state and the governor has flagged an escalation condition.")
+    (:meaning "Invariant governing human-in-the-loop escalation paths."))
+
+  (class :trade-brokerage-isco-3324/DealRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-brokerage-isco-3324/DomainGovernedArtifact])
+    (:primary-key :trade-brokerage-isco-3324/dealId)
+    (:required [:trade-brokerage-isco-3324/dealId :trade-brokerage-isco-3324/dealValue :trade-brokerage-isco-3324/dealStatus :trade-brokerage-isco-3324/principalProvenance :trade-brokerage-isco-3324/committedAt :trade-brokerage-isco-3324/actorId :trade-brokerage-isco-3324/advisorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A trade deal managed by the practice, retaining independent deal history rather than relying on external platforms."))
+
+  (class :trade-brokerage-isco-3324/ApprovalRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-brokerage-isco-3324/DomainGovernedArtifact])
+    (:primary-key :trade-brokerage-isco-3324/requestId)
+    (:required [:trade-brokerage-isco-3324/requestId :trade-brokerage-isco-3324/requestedBy :trade-brokerage-isco-3324/reason :trade-brokerage-isco-3324/isApproved :trade-brokerage-isco-3324/requestedAt :trade-brokerage-isco-3324/actorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Human-in-the-loop escalation record created when the governor requires explicit approval before commit."))
+
+  (relation :trade-brokerage-isco-3324/actorManagesDocument
+    (:from :trade-brokerage-isco-3324/TradeBrokerageActor)
+    (:to :trade-brokerage-isco-3324/ShipmentDocument)
+    (:foreign-key :trade-brokerage-isco-3324/actorId))
+
+  (relation :trade-brokerage-isco-3324/actorAdvisesDeal
+    (:from :trade-brokerage-isco-3324/TradeBrokerageActor)
+    (:to :trade-brokerage-isco-3324/DealRecord)
+    (:foreign-key :trade-brokerage-isco-3324/actorId))
+
+  (relation :trade-brokerage-isco-3324/governorGatesActor
+    (:from :trade-brokerage-isco-3324/TradeBrokerageGovernor)
+    (:to :trade-brokerage-isco-3324/TradeBrokerageActor)
+    (:foreign-key :trade-brokerage-isco-3324/governorId))
+
+  (relation :trade-brokerage-isco-3324/actorRequestsApproval
+    (:from :trade-brokerage-isco-3324/TradeBrokerageActor)
+    (:to :trade-brokerage-isco-3324/ApprovalRequest)
+    (:foreign-key :trade-brokerage-isco-3324/actorId))
+
+  (relation :trade-brokerage-isco-3324/advisorEvaluatesDeal
+    (:from :trade-brokerage-isco-3324/TradeAdvisor)
+    (:to :trade-brokerage-isco-3324/DealRecord)
+    (:foreign-key :trade-brokerage-isco-3324/advisorId))
+
+  (action :trade-brokerage-isco-3324/advance-actor-state
+    (:target :trade-brokerage-isco-3324/TradeBrokerageActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition the trade brokerage actor to the next state in the state graph (intake → advise → govern → decide)."))
+
+  (action :trade-brokerage-isco-3324/commit-deal
+    (:target :trade-brokerage-isco-3324/DealRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit a deal record after governor approval, recording the principal provenance chain."))
+
+  (action :trade-brokerage-isco-3324/escalate-for-approval
+    (:target :trade-brokerage-isco-3324/ApprovalRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a human-in-the-loop approval request when the governor flags a hard invariant concern."))
+
+  (action :trade-brokerage-isco-3324/verify-shipment-document
+    (:target :trade-brokerage-isco-3324/ShipmentDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a shipment document as verified by the governor after compliance check."))
+
+  (action :trade-brokerage-isco-3324/hold-actor
+    (:target :trade-brokerage-isco-3324/TradeBrokerageActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place the actor in a hold state when a hard invariant violation is detected, preventing further transitions."))
+
+)
