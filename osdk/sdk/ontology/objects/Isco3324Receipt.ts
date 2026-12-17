@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TradeBrokerageActor } from './TradeBrokerageActor.js';
+import type { Isco3324SchemeEntry } from './Isco3324SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,24 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TradeBrokerageGovernor {
+export namespace Isco3324Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'hardInvariantCount'
-    | 'isEnforcing'
-    | 'lastPolicyUpdate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedActors: TradeBrokerageActor.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3324SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,27 +70,39 @@ export namespace TradeBrokerageGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HardInvariantCount'
+     *   display name: 'ReceiptId'
      */
-    readonly hardInvariantCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforcing'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isEnforcing: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPolicyUpdate'
+     *   display name: 'RootCid'
      */
-    readonly lastPolicyUpdate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,38 +115,44 @@ export namespace TradeBrokerageGovernor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TradeBrokerageGovernor, TradeBrokerageGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3324Receipt, Isco3324Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradeBrokerageGovernor.Props = keyof TradeBrokerageGovernor.Props,
-  > = $Osdk.Instance<TradeBrokerageGovernor, OPTIONS, K>;
+    K extends keyof Isco3324Receipt.Props = keyof Isco3324Receipt.Props,
+  > = $Osdk.Instance<Isco3324Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradeBrokerageGovernor.Props = keyof TradeBrokerageGovernor.Props,
+    K extends keyof Isco3324Receipt.Props = keyof Isco3324Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TradeBrokerageGovernor extends $ObjectTypeDefinition {
+export interface Isco3324Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TradeBrokerageGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isco3324Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TradeBrokerageGovernor.ObjectSet;
-    props: TradeBrokerageGovernor.Props;
-    linksType: TradeBrokerageGovernor.Links;
-    strictProps: TradeBrokerageGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'TradeBrokerageGovernor';
-    description: 'Independent governance node that enforces hard invariants and gates actor decisions.';
-    displayName: 'Trade Brokerage Governor';
+    objectSet: Isco3324Receipt.ObjectSet;
+    props: Isco3324Receipt.Props;
+    linksType: Isco3324Receipt.Links;
+    strictProps: Isco3324Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3324Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3324.';
+    displayName: 'ISCO-3324 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -132,18 +160,24 @@ export interface TradeBrokerageGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedActors: $ObjectMetadata.Link<TradeBrokerageActor, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3324SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,27 +205,39 @@ export interface TradeBrokerageGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HardInvariantCount'
+       *   display name: 'ReceiptId'
        */
-      hardInvariantCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforcing'
+       *   display name: 'RepositoryAnchorId'
        */
-      isEnforcing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPolicyUpdate'
+       *   display name: 'RootCid'
        */
-      lastPolicyUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,22 +250,28 @@ export interface TradeBrokerageGovernor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TradeBrokerageGovernor';
+    rid: 'ri.Isco3324Receipt';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TradeBrokerageGovernor = {
+export const Isco3324Receipt = {
   type: 'object',
-  apiName: 'TradeBrokerageGovernor',
+  apiName: 'Isco3324Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TradeBrokerageGovernor',
+    rid: 'ri.Isco3324Receipt',
   },
-} satisfies TradeBrokerageGovernor & { internalDoNotUseMetadata: { rid: string } } as TradeBrokerageGovernor;
+} satisfies Isco3324Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3324Receipt;
