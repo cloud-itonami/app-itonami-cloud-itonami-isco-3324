@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TradeBrokerageActor } from './TradeBrokerageActor.js';
+import type { Isco3324ConceptNode } from './Isco3324ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ApprovalRequest {
+export namespace Isco3324CrosswalkEdge {
   export type PropertyKeys =
-    | 'actorId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'reason'
-    | 'requestedAt'
-    | 'requestedBy'
-    | 'requestId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly requestingActor: $SingleLinkAccessor<TradeBrokerageActor>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3324ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace ApprovalRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Reason'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reason: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedBy'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requestedBy: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly requestId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ApprovalRequest {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ApprovalRequest, ApprovalRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3324CrosswalkEdge, Isco3324CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ApprovalRequest.Props = keyof ApprovalRequest.Props,
-  > = $Osdk.Instance<ApprovalRequest, OPTIONS, K>;
+    K extends keyof Isco3324CrosswalkEdge.Props = keyof Isco3324CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3324CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ApprovalRequest.Props = keyof ApprovalRequest.Props,
+    K extends keyof Isco3324CrosswalkEdge.Props = keyof Isco3324CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ApprovalRequest extends $ObjectTypeDefinition {
+export interface Isco3324CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ApprovalRequest';
-  primaryKeyApiName: 'requestId';
+  apiName: 'Isco3324CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ApprovalRequest.ObjectSet;
-    props: ApprovalRequest.Props;
-    linksType: ApprovalRequest.Links;
-    strictProps: ApprovalRequest.StrictProps;
-    requiredProps: 'requestId';
-    apiName: 'ApprovalRequest';
-    description: 'Human-in-the-loop escalation record created when the governor requires explicit approval before commit.';
-    displayName: 'Approval Request';
+    objectSet: Isco3324CrosswalkEdge.ObjectSet;
+    props: Isco3324CrosswalkEdge.Props;
+    linksType: Isco3324CrosswalkEdge.Links;
+    strictProps: Isco3324CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3324CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3324 concepts to external registries.';
+    displayName: 'ISCO-3324 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface ApprovalRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requestingActor: $ObjectMetadata.Link<TradeBrokerageActor, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3324ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface ApprovalRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'MappingRelation'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Reason'
+       *   display name: 'OntologyVerificationState'
        */
-      reason: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedBy'
+       *   display name: 'TargetConceptCode'
        */
-      requestedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'TargetSchemeCode'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ApprovalRequest extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ApprovalRequest';
+    rid: 'ri.Isco3324CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ApprovalRequest = {
+export const Isco3324CrosswalkEdge = {
   type: 'object',
-  apiName: 'ApprovalRequest',
+  apiName: 'Isco3324CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ApprovalRequest',
+    rid: 'ri.Isco3324CrosswalkEdge',
   },
-} satisfies ApprovalRequest & { internalDoNotUseMetadata: { rid: string } } as ApprovalRequest;
+} satisfies Isco3324CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3324CrosswalkEdge;

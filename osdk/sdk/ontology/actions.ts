@@ -1,5 +1,3 @@
-export { advanceActorState } from './actions/advanceActorState.js';
-export { commitDeal } from './actions/commitDeal.js';
-export { escalateForApproval } from './actions/escalateForApproval.js';
-export { holdActor } from './actions/holdActor.js';
-export { verifyShipmentDocument } from './actions/verifyShipmentDocument.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,6 +1,6 @@
-export { ApprovalRequest } from './objects/ApprovalRequest.js';
-export { DealRecord } from './objects/DealRecord.js';
-export { ShipmentDocument } from './objects/ShipmentDocument.js';
-export { TradeAdvisor } from './objects/TradeAdvisor.js';
-export { TradeBrokerageActor } from './objects/TradeBrokerageActor.js';
-export { TradeBrokerageGovernor } from './objects/TradeBrokerageGovernor.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco3324ConceptNode } from './objects/Isco3324ConceptNode.js';
+export { Isco3324CrosswalkEdge } from './objects/Isco3324CrosswalkEdge.js';
+export { Isco3324Receipt } from './objects/Isco3324Receipt.js';
+export { Isco3324SchemeEntry } from './objects/Isco3324SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -1,22 +1,16 @@
-export {
-  advanceActorState,
-  commitDeal,
-  escalateForApproval,
-  holdActor,
-  verifyShipmentDocument,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ApprovalRequest,
-  DealRecord,
-  ShipmentDocument,
-  TradeAdvisor,
-  TradeBrokerageActor,
-  TradeBrokerageGovernor,
+  RepositoryAnchor,
+  Isco3324ConceptNode,
+  Isco3324CrosswalkEdge,
+  Isco3324Receipt,
+  Isco3324SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
